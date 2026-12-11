@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beat Block 6 — Privacy Policy | DevForce Games</title>
+  <title>DevForce Games — Privacy Policies</title>
   <style>
     :root {
       --bg: #080b10;
@@ -18,335 +18,107 @@
       --border: rgba(255, 255, 255, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg-grad), var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      padding: 28px 16px 64px;
+      line-height: 1.65;
+      padding: 36px 16px 64px;
       min-height: 100vh;
     }
     .wrap {
-      max-width: 840px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 32px 32px 36px;
+      padding: 34px 30px;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(14px);
-    }
-    .topbar {
-      position: sticky;
-      top: 12px;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      margin-bottom: 24px;
-      background: rgba(14, 19, 29, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      backdrop-filter: blur(12px);
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
     }
     .badge {
+      display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.01em;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       padding: 5px 11px;
       border-radius: 999px;
+      margin-bottom: 14px;
     }
-    .badge-muted {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
+    h1 { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .game-card {
       background: var(--card-elev);
       border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .lang-switch {
-      display: inline-flex;
-      background: var(--card-elev);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-    .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .lang-btn.active {
+    .game-card h2 { font-size: 19px; margin-bottom: 6px; }
+    .game-card p { color: var(--muted); font-size: 14px; }
+    .btn {
+      display: inline-block;
+      text-align: center;
       background: var(--accent);
       color: #ffffff;
-    }
-    h1 {
-      font-size: 31px;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-    .nav-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-    .nav-chip {
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--card-elev);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .nav-chip:hover {
-      color: var(--text);
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-      text-decoration: none;
-    }
-    .summary-box {
-      background: var(--card-elev);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 14px;
-      padding: 15px 18px;
-      margin-bottom: 24px;
-      color: var(--text);
-      font-size: 14.5px;
-    }
-    section {
-      padding: 20px 0;
-      border-top: 1px solid var(--border);
-      scroll-margin-top: 84px;
-    }
-    h2 {
-      font-size: 18.5px;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-    p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
-    p:last-child { margin-bottom: 0; }
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-    a:hover { text-decoration: underline; }
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .btn-ghost {
-      background: var(--card-elev);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px 13px;
-      font-size: 12.5px;
       font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .btn-ghost:hover {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
       text-decoration: none;
     }
+    .btn:hover { opacity: 0.92; }
     footer {
-      margin-top: 24px;
+      margin-top: 28px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      gap: 10px;
       color: var(--muted);
       font-size: 13px;
     }
-    .top-link {
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-    @media (max-width: 600px) {
-      .wrap { padding: 22px 18px 28px; border-radius: 16px; }
-      h1 { font-size: 25px; }
-    }
+    a.mail { color: var(--accent); text-decoration: none; }
   </style>
 </head>
 <body>
-  <main class="wrap" id="top">
-    <div class="topbar">
-      <div class="badges">
-        <span class="badge">DevForce Games</span>
-        <span class="badge-muted">iOS · Android</span>
-      </div>
-      <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" id="btn-tr" onclick="setLang('tr')">TR</button>
-      </div>
-    </div>
+  <main class="wrap">
+    <span class="badge">DevForce Games</span>
+    <h1>Privacy Policies</h1>
+    <p class="sub">Select a game below to view its privacy policy.</p>
 
-    <div id="content-en">
-      <h1>Privacy Policy — Beat Block 6</h1>
-      <div class="meta">Effective Date: December 11, 2026 · App: Beat Block 6 - Block Puzzle</div>
-
-      <nav class="nav-chips" aria-label="Sections">
-        <a class="nav-chip" href="#en-1">1. Data</a>
-        <a class="nav-chip" href="#en-2">2. iOS ATT</a>
-        <a class="nav-chip" href="#en-3">3. Third Parties</a>
-        <a class="nav-chip" href="#en-4">4. Children</a>
-        <a class="nav-chip" href="#en-5">5. Contact</a>
-      </nav>
-
-      <div class="summary-box">
-        <strong>Summary:</strong> Beat Block 6 requires no account login, includes no in-app purchases, and does not use Firebase. Ads are delivered through Google AdMob, honoring iOS App Tracking Transparency (ATT) choices.
-      </div>
-
-      <section id="en-1">
-        <h2>1. Information We Collect</h2>
-        <p>Beat Block 6 does not require account registration and does not use in-app purchases or Firebase services. Third-party advertising services (Google AdMob) may automatically collect limited device or ad-related information—such as advertising ID, IP address, device type, and ad interaction data—to deliver, measure, and prevent fraud on ads.</p>
-      </section>
-
-      <section id="en-2">
-        <h2>2. iOS App Tracking Transparency (ATT)</h2>
-        <p>On supported iOS devices, Beat Block 6 requests your permission before tracking activity across apps and websites owned by other companies for personalized advertising. You can review or change your tracking preference anytime in your iOS device settings.</p>
-      </section>
-
-      <section id="en-3">
-        <h2>3. Third-Party Services</h2>
-        <p>Ads in Beat Block 6 are served by Google AdMob. Learn more about how Google handles data and how you can manage ad choices:</p>
-        <p>
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> ·
-          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google Uses Information From Sites or Apps</a> ·
-          <a href="https://devforcegames.github.io/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
-        </p>
-      </section>
-
-      <section id="en-4">
-        <h2>4. Children's Privacy</h2>
-        <p>We do not knowingly collect personal information directly from children. If you believe a child has provided personal information through third-party ad networks, please contact us so we can address it promptly.</p>
-      </section>
-
-      <section id="en-5">
-        <h2>5. Updates &amp; Contact</h2>
-        <p>We may update this Privacy Policy from time to time and publish the updated version on this page. For questions or support, contact <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a>.</p>
-        <div class="action-row">
-          <button type="button" class="btn-ghost" onclick="copyEmail(this, 'Copy Email', 'Copied!')">Copy Email</button>
-          <a class="btn-ghost" href="mailto:devforcegames@gmail.com">Send Email</a>
+    <div class="grid">
+      <article class="game-card">
+        <div>
+          <h2>Beat Block 6 - Block Puzzle</h2>
+          <p>Ads via Google AdMob and iOS App Tracking Transparency (ATT). No account login, IAP, or Firebase.</p>
         </div>
-      </section>
-    </div>
+        <a class="btn" href="./beat-block-6.html">View Privacy Policy</a>
+      </article>
 
-    <div id="content-tr" style="display: none;">
-      <h1>Gizlilik Politikası — Beat Block 6</h1>
-      <div class="meta">Yürürlük Tarihi: 11 Aralık 2026 · Oyun: Beat Block 6 - Block Puzzle</div>
-
-      <nav class="nav-chips" aria-label="Bölümler">
-        <a class="nav-chip" href="#tr-1">1. Veriler</a>
-        <a class="nav-chip" href="#tr-2">2. iOS ATT</a>
-        <a class="nav-chip" href="#tr-3">3. Üçüncü Taraflar</a>
-        <a class="nav-chip" href="#tr-4">4. Çocuklar</a>
-        <a class="nav-chip" href="#tr-5">5. İletişim</a>
-      </nav>
-
-      <div class="summary-box">
-        <strong>Özet:</strong> Beat Block 6 hesap girişi gerektirmez, uygulama içi satın alma (IAP) veya Firebase kullanmaz. Reklamlar Google AdMob üzerinden sunulur ve iOS App Tracking Transparency (ATT) tercihlerine saygı gösterir.
-      </div>
-
-      <section id="tr-1">
-        <h2>1. Toplanan Bilgiler</h2>
-        <p>Beat Block 6 kullanıcı hesabı gerektirmez; uygulama içi satın alma veya Firebase servisleri barındırmaz. Üçüncü taraf reklam altyapısı (Google AdMob); reklam sunumu, performans ölçümü ve kötüye kullanım önleme amacıyla reklam kimliği, IP adresi, cihaz türü ve reklam etkileşimi gibi sınırlı teknik verileri otomatik olarak işleyebilir.</p>
-      </section>
-
-      <section id="tr-2">
-        <h2>2. iOS Uygulama Takibi Şeffaflığı (ATT)</h2>
-        <p>Desteklenen iOS cihazlarda Beat Block 6, kişiselleştirilmiş reklamlar için diğer şirketlere ait uygulama ve web sitelerindeki etkinlikleri takip etmeden önce izninizi ister. Takip tercihinizi istediğiniz zaman iOS cihaz ayarlarından değiştirebilirsiniz.</p>
-      </section>
-
-      <section id="tr-3">
-        <h2>3. Üçüncü Taraf Hizmetler</h2>
-        <p>Beat Block 6 içindeki reklamlar Google AdMob tarafından sunulmaktadır. Google'ın veri işleme esasları ve reklam tercihleriniz hakkında detaylı bilgiye aşağıdaki bağlantılardan ulaşabilirsiniz:</p>
-        <p>
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a> ·
-          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google'ın Sitelerden veya Uygulamalardan Bilgi Toplama Yolları</a> ·
-          <a href="https://devforcegames.github.io/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
-        </p>
-      </section>
-
-      <section id="tr-4">
-        <h2>4. Çocukların Gizliliği</h2>
-        <p>Çocuklardan doğrudan kişisel veri toplamayı hedeflemiyoruz. Üçüncü taraf reklam ağları üzerinden bir çocuğa ait kişisel veri paylaşıldığını düşünüyorsanız bizimle iletişime geçebilirsiniz.</p>
-      </section>
-
-      <section id="tr-5">
-        <h2>5. Güncellemeler ve İletişim</h2>
-        <p>Bu gizlilik politikasını zaman zaman güncelleyebilir ve güncel sürümü bu sayfada yayımlayabiliriz. Destek ve gizlilik talepleri için <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a> adresiyle iletişime geçebilirsiniz.</p>
-        <div class="action-row">
-          <button type="button" class="btn-ghost" onclick="copyEmail(this, 'E-postayı Kopyala', 'Kopyalandı!')">E-postayı Kopyala</button>
-          <a class="btn-ghost" href="mailto:devforcegames@gmail.com">E-posta Gönder</a>
+      <article class="game-card">
+        <div>
+          <h2>Protection Defense: Zombie War</h2>
+          <p>Ads, analytics, and game data handling details for Protection Defense: Zombie War.</p>
         </div>
-      </section>
+        <a class="btn" href="./protection-defense.html">View Privacy Policy</a>
+      </article>
     </div>
 
     <footer>
       <span>© 2026 DevForce Games. All rights reserved.</span>
-      <a class="top-link" href="#top">↑ Top / Yukarı</a>
+      <a class="mail" href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a>
     </footer>
   </main>
-
-  <script>
-    function setLang(lang) {
-      const isTr = lang === 'tr';
-      document.getElementById('content-en').style.display = isTr ? 'none' : 'block';
-      document.getElementById('content-tr').style.display = isTr ? 'block' : 'none';
-      document.getElementById('btn-en').classList.toggle('active', !isTr);
-      document.getElementById('btn-tr').classList.toggle('active', isTr);
-      document.documentElement.lang = isTr ? 'tr' : 'en';
-    }
-
-    function copyEmail(btn, defaultLabel, copiedLabel) {
-      navigator.clipboard.writeText('devforcegames@gmail.com').then(() => {
-        btn.textContent = copiedLabel;
-        setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
-      });
-    }
-  </script>
 </body>
 </html>
