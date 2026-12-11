@@ -3,47 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevForce Games — Mobile Games &amp; Privacy Policies</title>
+  <title>DevForce Games — Independent Mobile Game Studio</title>
+  <meta name="description" content="DevForce Games — Independent mobile game studio developing puzzle and tactical action games for iOS and Android." />
   <style>
     :root {
-      --bg: #070a0f;
-      --bg-grad:
-        radial-gradient(circle at 20% -10%, rgba(255, 122, 26, 0.22), transparent 48%),
-        radial-gradient(circle at 85% 0%, rgba(255, 102, 0, 0.14), transparent 45%);
-      --card: rgba(15, 20, 31, 0.95);
-      --card-elev: rgba(23, 30, 45, 0.9);
-      --text: #f5f7fb;
-      --muted: #9ca8ba;
+      --bg: #070a10;
+      --bg-glow:
+        radial-gradient(ellipse 70% 45% at 15% -10%, rgba(255, 122, 26, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(255, 92, 0, 0.14), transparent 58%);
+      --surface: rgba(14, 19, 30, 0.94);
+      --surface-2: rgba(22, 29, 44, 0.92);
+      --surface-3: rgba(30, 39, 58, 0.88);
+      --text: #f6f8fc;
+      --muted: #9aa7bc;
+      --dim: #6f7c91;
       --accent: #ff7a1a;
-      --accent-hot: #ff6600;
-      --accent-soft: rgba(255, 122, 26, 0.15);
-      --accent-border: rgba(255, 122, 26, 0.4);
+      --accent-2: #ff5900;
+      --accent-soft: rgba(255, 122, 26, 0.14);
+      --accent-border: rgba(255, 122, 26, 0.38);
       --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg-grad), var(--bg);
+      background: var(--bg-glow), var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 28px 16px 64px;
+      padding: 24px 16px 64px;
       min-height: 100vh;
     }
-    .wrap {
-      max-width: 920px;
+
+    .container {
+      max-width: 980px;
       margin: 0 auto;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 32px;
-      box-shadow: 0 30px 75px rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(14px);
+      padding: 28px 32px 34px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(16px);
     }
-    .topbar {
+
+    /* Sticky Navbar */
+    .navbar {
       position: sticky;
       top: 12px;
-      z-index: 20;
+      z-index: 30;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -51,162 +60,314 @@
       gap: 12px;
       padding: 10px 14px;
       margin-bottom: 30px;
-      background: rgba(13, 18, 28, 0.9);
+      background: rgba(11, 16, 25, 0.9);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       backdrop-filter: blur(12px);
     }
-    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .badge {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 5px 11px;
-      border-radius: 999px;
+
+    .brand-group { display: flex; align-items: center; gap: 10px; }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(255, 102, 0, 0.35);
     }
-    .badge-muted {
-      font-size: 12px;
-      font-weight: 500;
+
+    .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+    .brand-sub {
+      font-size: 11.5px;
       color: var(--muted);
-      background: var(--card-elev);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 5px 11px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
+
+    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+    .nav-links { display: flex; align-items: center; gap: 14px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
     .lang-switch {
       display: inline-flex;
-      background: var(--card-elev);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 3px;
     }
+
     .lang-btn {
       border: 0;
       background: transparent;
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .lang-btn.active { background: var(--accent); color: #ffffff; }
-    .hero { margin-bottom: 26px; }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 34px;
+    }
+
+    .hero-main {
+      background: linear-gradient(165deg, rgba(25, 34, 52, 0.72), rgba(16, 22, 34, 0.6));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
     h1 {
       font-size: 36px;
+      line-height: 1.14;
       letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff 0%, #ffd2b0 55%, var(--accent) 100%);
+      margin-bottom: 12px;
+      background: linear-gradient(95deg, #ffffff 15%, #ffd5b5 65%, var(--accent) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .hero p {
-      color: var(--muted);
-      font-size: 15.5px;
-      max-width: 700px;
-    }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 30px;
-    }
-    .stat {
-      background: var(--card-elev);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px 17px;
-      transition: border-color 0.18s ease;
-    }
-    .stat:hover { border-color: rgba(255, 255, 255, 0.16); }
-    .stat strong {
-      display: block;
-      font-size: 17px;
-      color: #ffffff;
-      margin-bottom: 3px;
-    }
-    .stat span { font-size: 12.5px; color: var(--muted); }
-    .section-title {
-      font-size: 19px;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-bottom: 28px;
-    }
-    .game-card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(28, 36, 54, 0.92) 0%, rgba(19, 25, 38, 0.95) 100%);
+
+    .hero-desc { color: var(--muted); font-size: 15px; }
+
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .hero-side {
+      background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      gap: 14px;
     }
+
+    .side-label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      font-weight: 700;
+    }
+
+    .metric-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .metric-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-row strong { font-size: 14px; color: #fff; display: block; }
+    .metric-row span { font-size: 12px; color: var(--muted); }
+    .metric-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    .section { margin-bottom: 34px; scroll-margin-top: 84px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 { font-size: 21px; letter-spacing: -0.015em; color: #fff; }
+    .section-head p { font-size: 13.5px; color: var(--muted); }
+
+    /* Game Cards */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .game-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(26, 35, 53, 0.94), rgba(16, 22, 34, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
     .game-card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      opacity: 0.75;
+      background: linear-gradient(90deg, var(--accent), #ffab66, transparent);
     }
-    .game-card.defense::before {
-      background: linear-gradient(90deg, var(--accent-hot), #ff9e44, transparent);
+
+    .game-card.war::before {
+      background: linear-gradient(90deg, var(--accent-2), #ff8a3d, transparent);
     }
+
     .game-card:hover {
-      border-color: var(--accent-border);
       transform: translateY(-3px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
     }
-    .game-top {
+
+    .card-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 12px;
     }
-    .platform-tag {
+
+    .tag-accent {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-neutral {
       font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .game-card h2 { font-size: 20.5px; color: #ffffff; margin-bottom: 7px; }
-    .game-card p { color: var(--muted); font-size: 14px; }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .game-card h3 { font-size: 21px; color: #fff; margin-bottom: 8px; }
+    .game-card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+
+    .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .card-footer { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .pillar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.18s ease;
+    }
+
+    .pillar:hover { border-color: var(--border-strong); }
+    .pillar-num { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+    .pillar h3 { font-size: 15.5px; color: #fff; margin-bottom: 6px; }
+    .pillar p { font-size: 13.5px; color: var(--muted); }
+
+    /* Buttons */
     .btn-primary {
-      display: inline-block;
-      text-align: center;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hot) 100%);
-      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
       font-weight: 600;
       font-size: 13.5px;
       padding: 9px 15px;
       border-radius: 11px;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.24);
+      border: 0;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.25);
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
     .btn-primary:hover { opacity: 0.95; transform: translateY(-1px); text-decoration: none; }
-    .btn-secondary {
-      display: inline-block;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.03);
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text);
       border: 1px solid var(--border);
       font-weight: 600;
@@ -214,17 +375,20 @@
       padding: 9px 14px;
       border-radius: 11px;
       text-decoration: none;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
-    .btn-secondary:hover {
+    .btn-ghost:hover {
       border-color: var(--accent-border);
       background: var(--accent-soft);
       text-decoration: none;
     }
-    .contact-box {
-      background: var(--card-elev);
+
+    /* Contact Box */
+    .contact-card {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent-hot);
+      border-left: 3px solid var(--accent);
       border-radius: 18px;
       padding: 20px 22px;
       display: flex;
@@ -233,188 +397,319 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .contact-box h2 { font-size: 18px; margin-bottom: 4px; }
-    .contact-box p { color: var(--muted); font-size: 14px; }
+
+    .contact-card h3 { font-size: 18px; color: #fff; margin-bottom: 4px; }
+    .contact-card p { font-size: 14px; color: var(--muted); }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .copy-btn {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .copy-btn:hover {
-      border-color: var(--accent-border);
-      background: var(--accent-soft);
-    }
+
+    /* Footer */
     footer {
-      margin-top: 26px;
+      margin-top: 28px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      color: var(--muted);
       font-size: 13px;
+      color: var(--muted);
     }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+
     .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links a { color: var(--accent); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
     @media (max-width: 600px) {
-      .wrap { padding: 22px 18px 28px; border-radius: 18px; }
+      .container { padding: 20px 16px 26px; border-radius: 18px; }
       h1 { font-size: 28px; }
     }
   </style>
 </head>
 <body>
-  <main class="wrap" id="top">
-    <div class="topbar">
-      <div class="brand">
-        <span class="badge">DevForce Games</span>
-        <span class="badge-muted">Indie Mobile Studio</span>
+  <main class="container" id="top">
+    <header class="navbar">
+      <div class="brand-group">
+        <div class="logo-mark">DF</div>
+        <span class="brand-name">DevForce Games</span>
+        <span class="brand-sub">Mobile Studio</span>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language selector">
-        <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-        <button type="button" class="lang-btn" id="btn-tr" onclick="setLang('tr')">TR</button>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#games">Games</a>
+          <a href="#studio">Studio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-tr" onclick="setLang('tr')">TR</button>
+        </div>
       </div>
-    </div>
+    </header>
 
+    <!-- ENGLISH -->
     <div id="content-en">
       <section class="hero">
-        <h1>DevForce Games</h1>
-        <p>Independent mobile game studio crafting fast-paced puzzle and action experiences for iOS and Android, with dedicated privacy policies and direct support for every release.</p>
+        <div class="hero-main">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> iOS &amp; Android Mobile Games</div>
+            <h1>Sharp mobile games built for replayability and smooth performance.</h1>
+            <p class="hero-desc">DevForce Games is an independent mobile game studio focused on responsive controls, clean session pacing, and transparent privacy policies across every release.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="btn-primary" href="#games">Explore Games</a>
+            <a class="btn-ghost" href="./beat-block-6.html">Beat Block 6 Privacy</a>
+            <a class="btn-ghost" href="./protection-defense.html">Protection Defense Privacy</a>
+          </div>
+        </div>
+
+        <aside class="hero-side" aria-label="Studio highlights">
+          <span class="side-label">Studio Snapshot</span>
+          <div class="metric-list">
+            <div class="metric-row">
+              <div>
+                <strong>Shipped Titles</strong>
+                <span>Puzzle &amp; Defense Action</span>
+              </div>
+              <span class="metric-pill">2 Live / Active</span>
+            </div>
+            <div class="metric-row">
+              <div>
+                <strong>Target Platforms</strong>
+                <span>Apple App Store &amp; Google Play</span>
+              </div>
+              <span class="metric-pill">iOS · Android</span>
+            </div>
+            <div class="metric-row">
+              <div>
+                <strong>Direct Support</strong>
+                <span>devforcegames@gmail.com</span>
+              </div>
+              <span class="metric-pill">Verified</span>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      <div class="stats">
-        <div class="stat">
-          <strong>2 Active Titles</strong>
-          <span>Puzzle &amp; Tactical Action</span>
+      <section class="section" id="games">
+        <div class="section-head">
+          <h2>Games &amp; Privacy Policies</h2>
+          <p>Dedicated privacy disclosures and support links per title</p>
         </div>
-        <div class="stat">
-          <strong>iOS &amp; Android</strong>
-          <span>App Store &amp; Google Play</span>
-        </div>
-        <div class="stat">
-          <strong>Direct Support</strong>
-          <span>devforcegames@gmail.com</span>
-        </div>
-      </div>
-
-      <h2 class="section-title">Games &amp; Privacy Policies</h2>
-      <div class="grid">
-        <article class="game-card">
-          <div>
-            <div class="game-top">
-              <span class="badge">Puzzle</span>
-              <span class="platform-tag">iOS · Android</span>
+        <div class="games-grid">
+          <article class="game-card">
+            <div>
+              <div class="card-top">
+                <span class="tag-accent">Block Puzzle</span>
+                <span class="tag-neutral">iOS · Android</span>
+              </div>
+              <h3>Beat Block 6 - Block Puzzle</h3>
+              <p>Fast-paced block placement and combo puzzle designed for quick mobile sessions, backed by Google AdMob and iOS App Tracking Transparency (ATT) consent handling.</p>
+              <div class="spec-chips">
+                <span class="chip">AdMob Ads</span>
+                <span class="chip">iOS ATT</span>
+                <span class="chip">No Account Login</span>
+              </div>
             </div>
-            <h2>Beat Block 6 - Block Puzzle</h2>
-            <p>Rhythmic block puzzle gameplay with Google AdMob ads and iOS App Tracking Transparency (ATT) consent support. No account login, in-app purchases, or Firebase.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn-primary" href="./beat-block-6.html">Privacy Policy</a>
-            <a class="btn-secondary" href="mailto:devforcegames@gmail.com?subject=Beat%20Block%206%20Support">Support</a>
-          </div>
-        </article>
-
-        <article class="game-card defense">
-          <div>
-            <div class="game-top">
-              <span class="badge">Defense Action</span>
-              <span class="platform-tag">Android · iOS</span>
+            <div class="card-footer">
+              <a class="btn-primary" href="./beat-block-6.html">Privacy Policy</a>
+              <a class="btn-ghost" href="mailto:devforcegames@gmail.com?subject=Beat%20Block%206%20Support">Support</a>
             </div>
-            <h2>Protection Defense: Zombie War</h2>
-            <p>High-intensity defense action against waves of infected threats, supported by ads, analytics/diagnostics, and clear data retention and deletion disclosures.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn-primary" href="./protection-defense.html">Privacy Policy</a>
-            <a class="btn-secondary" href="mailto:devforcegames@gmail.com?subject=Protection%20Defense%20Support">Support</a>
-          </div>
-        </article>
-      </div>
+          </article>
 
-      <div class="contact-box">
-        <div>
-          <h2>Studio Contact &amp; Legal Inquiries</h2>
-          <p>Reach out to <strong>devforcegames@gmail.com</strong> for support, privacy requests, or store inquiries.</p>
+          <article class="game-card war">
+            <div>
+              <div class="card-top">
+                <span class="tag-accent">Defense Action</span>
+                <span class="tag-neutral">Android · iOS</span>
+              </div>
+              <h3>Protection Defense: Zombie War</h3>
+              <p>High-action wave defense shooter featuring escalating threat rounds, responsive mobile controls, and clear data retention and deletion documentation.</p>
+              <div class="spec-chips">
+                <span class="chip">Wave Defense</span>
+                <span class="chip">Ads &amp; Diagnostics</span>
+                <span class="chip">Data Rights</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn-primary" href="./protection-defense.html">Privacy Policy</a>
+              <a class="btn-ghost" href="mailto:devforcegames@gmail.com?subject=Protection%20Defense%20Support">Support</a>
+            </div>
+          </article>
         </div>
-        <div class="contact-actions">
-          <button type="button" class="copy-btn" onclick="copyEmail(this, 'Copy Email', 'Copied!')">Copy Email</button>
-          <a class="btn-primary" href="mailto:devforcegames@gmail.com">Contact Studio</a>
+      </section>
+
+      <section class="section" id="studio">
+        <div class="section-head">
+          <h2>How We Build</h2>
+          <p>Practical engineering and clear player trust</p>
         </div>
-      </div>
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <h3>Touch-First Pacing</h3>
+            <p>Short, rewarding loops tuned for portrait mobile play, quick restarts, and clear visual feedback.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <h3>Performance Discipline</h3>
+            <p>Built with frame stability, low memory overhead, and smooth responsiveness in mind across devices.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <h3>Transparent Policies</h3>
+            <p>Every game maintains its own clear privacy policy aligned with store disclosures and SDK behavior.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="contact-card">
+          <div>
+            <h3>Contact &amp; Privacy Requests</h3>
+            <p>Questions, support requests, or data inquiries: <strong>devforcegames@gmail.com</strong></p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn-ghost" onclick="copyEmail(this, 'Copy Email', 'Copied!')">Copy Email</button>
+            <a class="btn-primary" href="mailto:devforcegames@gmail.com">Send Email</a>
+          </div>
+        </div>
+      </section>
     </div>
 
+    <!-- TURKISH -->
     <div id="content-tr" style="display: none;">
       <section class="hero">
-        <h1>DevForce Games</h1>
-        <p>iOS ve Android için akıcı bulmaca ve aksiyon mobil oyunları geliştiren bağımsız oyun stüdyosu; her oyun için özel gizlilik politikası ve doğrudan destek bağlantısı.</p>
+        <div class="hero-main">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> iOS ve Android Mobil Oyunlar</div>
+            <h1>Akıcı performans ve tekrar oynanabilirlik odaklı mobil oyunlar.</h1>
+            <p class="hero-desc">DevForce Games; tepkisel kontroller, dengeli oturum temposu ve her oyun için şeffaf gizlilik politikaları sunan bağımsız mobil oyun stüdyosudur.</p>
+          </div>
+          <div class="hero-cta">
+            <a class="btn-primary" href="#games-tr">Oyunları İncele</a>
+            <a class="btn-ghost" href="./beat-block-6.html">Beat Block 6 Gizlilik</a>
+            <a class="btn-ghost" href="./protection-defense.html">Protection Defense Gizlilik</a>
+          </div>
+        </div>
+
+        <aside class="hero-side" aria-label="Stüdyo özeti">
+          <span class="side-label">Stüdyo Özeti</span>
+          <div class="metric-list">
+            <div class="metric-row">
+              <div>
+                <strong>Aktif Oyunlar</strong>
+                <span>Bulmaca ve Savunma Aksiyonu</span>
+              </div>
+              <span class="metric-pill">2 Proje</span>
+            </div>
+            <div class="metric-row">
+              <div>
+                <strong>Platformlar</strong>
+                <span>App Store ve Google Play</span>
+              </div>
+              <span class="metric-pill">iOS · Android</span>
+            </div>
+            <div class="metric-row">
+              <div>
+                <strong>Doğrudan İletişim</strong>
+                <span>devforcegames@gmail.com</span>
+              </div>
+              <span class="metric-pill">Aktif</span>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      <div class="stats">
-        <div class="stat">
-          <strong>2 Aktif Oyun</strong>
-          <span>Bulmaca ve Savunma Aksiyonu</span>
+      <section class="section" id="games-tr">
+        <div class="section-head">
+          <h2>Oyunlar ve Gizlilik Politikaları</h2>
+          <p>Her oyun için özel gizlilik beyanı ve destek bağlantısı</p>
         </div>
-        <div class="stat">
-          <strong>iOS ve Android</strong>
-          <span>App Store ve Google Play</span>
-        </div>
-        <div class="stat">
-          <strong>Doğrudan İletişim</strong>
-          <span>devforcegames@gmail.com</span>
-        </div>
-      </div>
-
-      <h2 class="section-title">Oyunlar ve Gizlilik Politikaları</h2>
-      <div class="grid">
-        <article class="game-card">
-          <div>
-            <div class="game-top">
-              <span class="badge">Bulmaca</span>
-              <span class="platform-tag">iOS · Android</span>
+        <div class="games-grid">
+          <article class="game-card">
+            <div>
+              <div class="card-top">
+                <span class="tag-accent">Blok Bulmaca</span>
+                <span class="tag-neutral">iOS · Android</span>
+              </div>
+              <h3>Beat Block 6 - Block Puzzle</h3>
+              <p>Kısa mobil seanslara uygun ritmik blok ve kombo bulmaca oyunu; Google AdMob reklamları ve iOS App Tracking Transparency (ATT) izin akışıyla çalışır.</p>
+              <div class="spec-chips">
+                <span class="chip">AdMob Reklam</span>
+                <span class="chip">iOS ATT</span>
+                <span class="chip">Hesap Zorunlu Değil</span>
+              </div>
             </div>
-            <h2>Beat Block 6 - Block Puzzle</h2>
-            <p>Google AdMob reklamları ve iOS App Tracking Transparency (ATT) izin akışına sahip blok bulmaca oyunu. Hesap girişi, IAP veya Firebase kullanmaz.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn-primary" href="./beat-block-6.html">Gizlilik Politikası</a>
-            <a class="btn-secondary" href="mailto:devforcegames@gmail.com?subject=Beat%20Block%206%20Destek">Destek</a>
-          </div>
-        </article>
-
-        <article class="game-card defense">
-          <div>
-            <div class="game-top">
-              <span class="badge">Savunma Aksiyon</span>
-              <span class="platform-tag">Android · iOS</span>
+            <div class="card-footer">
+              <a class="btn-primary" href="./beat-block-6.html">Gizlilik Politikası</a>
+              <a class="btn-ghost" href="mailto:devforcegames@gmail.com?subject=Beat%20Block%206%20Destek">Destek</a>
             </div>
-            <h2>Protection Defense: Zombie War</h2>
-            <p>Zombi dalgalarına karşı savunma aksiyonu sunan oyun; reklam, analitik/tanılama kapsamı ve veri saklama/silme esasları ayrı sayfada yer alır.</p>
-          </div>
-          <div class="card-actions">
-            <a class="btn-primary" href="./protection-defense.html">Gizlilik Politikası</a>
-            <a class="btn-secondary" href="mailto:devforcegames@gmail.com?subject=Protection%20Defense%20Destek">Destek</a>
-          </div>
-        </article>
-      </div>
+          </article>
 
-      <div class="contact-box">
-        <div>
-          <h2>Stüdyo İletişim ve Gizlilik Talepleri</h2>
-          <p>Destek, gizlilik talepleri ve mağaza iletişimi için <strong>devforcegames@gmail.com</strong> adresini kullanabilirsiniz.</p>
+          <article class="game-card war">
+            <div>
+              <div class="card-top">
+                <span class="tag-accent">Savunma Aksiyon</span>
+                <span class="tag-neutral">Android · iOS</span>
+              </div>
+              <h3>Protection Defense: Zombie War</h3>
+              <p>Dalga dalga gelen tehditlere karşı aksiyon ve savunma sunan mobil oyun; reklam, tanılama ve veri silme/saklama esasları ayrı sayfada yer alır.</p>
+              <div class="spec-chips">
+                <span class="chip">Dalga Savunması</span>
+                <span class="chip">Reklam ve Tanılama</span>
+                <span class="chip">Veri Hakları</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn-primary" href="./protection-defense.html">Gizlilik Politikası</a>
+              <a class="btn-ghost" href="mailto:devforcegames@gmail.com?subject=Protection%20Defense%20Destek">Destek</a>
+            </div>
+          </article>
         </div>
-        <div class="contact-actions">
-          <button type="button" class="copy-btn" onclick="copyEmail(this, 'E-postayı Kopyala', 'Kopyalandı!')">E-postayı Kopyala</button>
-          <a class="btn-primary" href="mailto:devforcegames@gmail.com">E-posta Gönder</a>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>Geliştirme Yaklaşımı</h2>
+          <p>Net deneyim, kararlı performans ve açık bilgilendirme</p>
         </div>
-      </div>
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <h3>Mobil Odaklı Tempo</h3>
+            <p>Dikey mobil ekranlara, hızlı yeniden başlangıca ve net görsel geri bildirime uygun akıcı döngüler.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <h3>Performans Disiplini</h3>
+            <p>Akıcı kare hızı, dengeli bellek kullanımı ve kararlı çalışma hedefiyle kurgulanan oyun yapısı.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <h3>Şeffaf Politikalar</h3>
+            <p>Her oyun için mağaza beyanları ve kullanılan SDK'larla uyumlu, anlaşılır gizlilik sayfaları.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact-card">
+          <div>
+            <h3>İletişim ve Gizlilik Talepleri</h3>
+            <p>Destek, soru ve veri talepleriniz için: <strong>devforcegames@gmail.com</strong></p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn-ghost" onclick="copyEmail(this, 'E-postayı Kopyala', 'Kopyalandı!')">E-postayı Kopyala</button>
+            <a class="btn-primary" href="mailto:devforcegames@gmail.com">E-posta Gönder</a>
+          </div>
+        </div>
+      </section>
     </div>
 
     <footer>
