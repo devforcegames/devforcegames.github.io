@@ -28,7 +28,7 @@
       min-height: 100vh;
     }
     .wrap {
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
@@ -48,21 +48,15 @@
       gap: 12px;
       padding: 10px 14px;
       margin-bottom: 24px;
-      background: rgba(14, 19, 29, 0.88);
+      background: rgba(14, 19, 29, 0.9);
       border: 1px solid var(--border);
       border-radius: 14px;
       backdrop-filter: blur(12px);
     }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .badge {
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.01em;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
@@ -96,20 +90,9 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .lang-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    h1 {
-      font-size: 31px;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-    .meta {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
+    .lang-btn.active { background: var(--accent); color: #ffffff; }
+    h1 { font-size: 31px; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
     .nav-chips {
       display: flex;
       flex-wrap: wrap;
@@ -147,21 +130,16 @@
       border-top: 1px solid var(--border);
       scroll-margin-top: 84px;
     }
-    h2 {
-      font-size: 18.5px;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-    p {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 10px;
-    }
+    h2 { font-size: 18.5px; color: #ffffff; margin-bottom: 8px; }
+    p { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
     p:last-child { margin-bottom: 0; }
-    a {
-      color: var(--accent);
-      text-decoration: none;
+    ul.policy-list {
+      margin: 8px 0 12px 20px;
+      color: var(--muted);
+      font-size: 14.5px;
     }
+    ul.policy-list li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     .action-row {
       display: flex;
@@ -199,11 +177,7 @@
       color: var(--muted);
       font-size: 13px;
     }
-    .top-link {
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
     @media (max-width: 600px) {
       .wrap { padding: 22px 18px 28px; border-radius: 16px; }
       h1 { font-size: 25px; }
@@ -215,7 +189,7 @@
     <div class="topbar">
       <div class="badges">
         <span class="badge">DevForce Games</span>
-        <span class="badge-muted">iOS · Android</span>
+        <span class="badge-muted">Beat Block 6 · iOS &amp; Android</span>
       </div>
       <div class="lang-switch" role="group" aria-label="Language selector">
         <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -225,48 +199,63 @@
 
     <div id="content-en">
       <h1>Privacy Policy — Beat Block 6</h1>
-      <div class="meta">Effective Date: December 11, 2026 · App: Beat Block 6 - Block Puzzle</div>
+      <div class="meta">Effective Date: December 12, 2026 · Service Provider: DevForce Games</div>
 
       <nav class="nav-chips" aria-label="Sections">
-        <a class="nav-chip" href="#en-1">1. Data</a>
-        <a class="nav-chip" href="#en-2">2. iOS ATT</a>
-        <a class="nav-chip" href="#en-3">3. Third Parties</a>
-        <a class="nav-chip" href="#en-4">4. Children</a>
-        <a class="nav-chip" href="#en-5">5. Contact</a>
+        <a class="nav-chip" href="#en-1">1. Information</a>
+        <a class="nav-chip" href="#en-2">2. ATT &amp; Ads</a>
+        <a class="nav-chip" href="#en-3">3. Transfers</a>
+        <a class="nav-chip" href="#en-4">4. Retention &amp; Deletion</a>
+        <a class="nav-chip" href="#en-5">5. Your Rights</a>
+        <a class="nav-chip" href="#en-6">6. Security &amp; Contact</a>
       </nav>
 
       <div class="summary-box">
-        <strong>Summary:</strong> Beat Block 6 requires no account login, includes no in-app purchases, and does not use Firebase. Ads are delivered through Google AdMob, honoring iOS App Tracking Transparency (ATT) choices.
+        <strong>Summary:</strong> Beat Block 6 does not require account registration, includes no in-app purchases, and does not use Firebase. Ads are delivered via Google AdMob, honoring iOS App Tracking Transparency (ATT) choices.
       </div>
 
       <section id="en-1">
-        <h2>1. Information We Collect</h2>
-        <p>Beat Block 6 does not require account registration and does not use in-app purchases or Firebase services. Third-party advertising services (Google AdMob) may automatically collect limited device or ad-related information—such as advertising ID, IP address, device type, and ad interaction data—to deliver, measure, and prevent fraud on ads.</p>
+        <h2>1. Information Collection and Use</h2>
+        <p>This privacy policy applies to the <strong>Beat Block 6 - Block Puzzle</strong> mobile application operated by <strong>DevForce Games</strong> ("Service Provider").</p>
+        <p>Beat Block 6 does not require account registration and does not use in-app purchases or Firebase services. When you use the application, third-party advertising services (Google AdMob) may automatically collect limited device or ad-related information—such as IP address, advertising ID, device model, operating system version, session/usage data, and ad interaction events—to deliver, measure, and protect ads against fraud.</p>
       </section>
 
       <section id="en-2">
-        <h2>2. iOS App Tracking Transparency (ATT)</h2>
-        <p>On supported iOS devices, Beat Block 6 requests your permission before tracking activity across apps and websites owned by other companies for personalized advertising. You can review or change your tracking preference anytime in your iOS device settings.</p>
+        <h2>2. iOS App Tracking Transparency (ATT) &amp; Third-Party Services</h2>
+        <p>On supported iOS devices, Beat Block 6 requests your permission via App Tracking Transparency before tracking activity across apps and websites owned by other companies for personalized advertising. You can review or change your tracking preference anytime in your iOS device settings, and you may withdraw consent at any time without affecting prior processing.</p>
+        <p>Third-party service providers used for advertising handle data under their own privacy policies:</p>
+        <ul class="policy-list">
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+          <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google Uses Information From Sites or Apps</a></li>
+        </ul>
       </section>
 
       <section id="en-3">
-        <h2>3. Third-Party Services</h2>
-        <p>Ads in Beat Block 6 are served by Google AdMob. Learn more about how Google handles data and how you can manage ad choices:</p>
-        <p>
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> ·
-          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">How Google Uses Information From Sites or Apps</a> ·
-          <a href="https://devforcegames.github.io/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
-        </p>
+        <h2>3. International Data Transfers</h2>
+        <p>The Service Provider or third-party ad partners may process or transfer data outside your country of residence, including outside the European Economic Area (EEA). Where required by applicable law, international transfers rely on appropriate safeguards such as Standard Contractual Clauses (SCCs), adequacy decisions, or legally recognized transfer mechanisms.</p>
       </section>
 
       <section id="en-4">
-        <h2>4. Children's Privacy</h2>
-        <p>We do not knowingly collect personal information directly from children. If you believe a child has provided personal information through third-party ad networks, please contact us so we can address it promptly.</p>
+        <h2>4. Data Retention, Deletion &amp; Opt-Out</h2>
+        <p>Data retention depends on the purpose for which it is processed and applicable legal requirements:</p>
+        <ul class="policy-list">
+          <li><strong>Automatically Collected / Ad &amp; Diagnostic Data:</strong> Retained for up to 24 months or as governed by the third-party provider's retention rules and legal obligations.</li>
+          <li><strong>Aggregated &amp; Anonymized Data:</strong> May be retained indefinitely once de-identified so it no longer identifies you.</li>
+          <li><strong>Support / Direct Inquiries:</strong> Any details you send directly to us are kept only as long as needed to handle your request or meet legal requirements.</li>
+        </ul>
+        <p>You can stop further data collection from the app at any time by uninstalling it. Uninstalling stops new collection from the device but does not retroactively erase data already processed by third parties. You may request deletion of personal data where applicable by contacting <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a>.</p>
       </section>
 
       <section id="en-5">
-        <h2>5. Updates &amp; Contact</h2>
-        <p>We may update this Privacy Policy from time to time and publish the updated version on this page. For questions or support, contact <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a>.</p>
+        <h2>5. Your Rights, CCPA/CPRA &amp; Children's Privacy</h2>
+        <p>Subject to applicable law, you may request access to, correction of, or deletion of personal information held by us, or withdraw consent. If you are a California resident, you have rights under CCPA/CPRA—including the right to know what personal information is collected, the right to request deletion, the right to opt out of cross-context behavioral advertising/sharing or sale where applicable, and the right not to receive discriminatory treatment for exercising your rights.</p>
+        <p>We do not knowingly collect personal information directly from children under 13 (or the applicable age of digital consent in your jurisdiction). If you believe a child has provided personal data, contact us so we can take appropriate action.</p>
+      </section>
+
+      <section id="en-6">
+        <h2>6. Security, Breach Notification, Changes &amp; Contact</h2>
+        <p>We maintain reasonable administrative, technical, and organizational measures to protect information. If a data breach affecting personal data occurs, we will provide notice where required by applicable law. We may update this policy periodically and post the revised effective date on this page.</p>
+        <p>For questions or requests, contact <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a>.</p>
         <div class="action-row">
           <button type="button" class="btn-ghost" onclick="copyEmail(this, 'Copy Email', 'Copied!')">Copy Email</button>
           <a class="btn-ghost" href="mailto:devforcegames@gmail.com">Send Email</a>
@@ -276,48 +265,63 @@
 
     <div id="content-tr" style="display: none;">
       <h1>Gizlilik Politikası — Beat Block 6</h1>
-      <div class="meta">Yürürlük Tarihi: 11 Aralık 2026 · Oyun: Beat Block 6 - Block Puzzle</div>
+      <div class="meta">Yürürlük Tarihi: 12 Aralık 2026 · Hizmet Sağlayıcı: DevForce Games</div>
 
       <nav class="nav-chips" aria-label="Bölümler">
         <a class="nav-chip" href="#tr-1">1. Veriler</a>
-        <a class="nav-chip" href="#tr-2">2. iOS ATT</a>
-        <a class="nav-chip" href="#tr-3">3. Üçüncü Taraflar</a>
-        <a class="nav-chip" href="#tr-4">4. Çocuklar</a>
-        <a class="nav-chip" href="#tr-5">5. İletişim</a>
+        <a class="nav-chip" href="#tr-2">2. ATT ve Reklamlar</a>
+        <a class="nav-chip" href="#tr-3">3. Veri Aktarımı</a>
+        <a class="nav-chip" href="#tr-4">4. Saklama ve Silme</a>
+        <a class="nav-chip" href="#tr-5">5. Haklarınız</a>
+        <a class="nav-chip" href="#tr-6">6. Güvenlik ve İletişim</a>
       </nav>
 
       <div class="summary-box">
-        <strong>Özet:</strong> Beat Block 6 hesap girişi gerektirmez, uygulama içi satın alma (IAP) veya Firebase kullanmaz. Reklamlar Google AdMob üzerinden sunulur ve iOS App Tracking Transparency (ATT) tercihlerine saygı gösterir.
+        <strong>Özet:</strong> Beat Block 6 hesap açılışı gerektirmez, uygulama içi satın alma (IAP) veya Firebase kullanmaz. Reklamlar Google AdMob üzerinden sunulur ve iOS App Tracking Transparency (ATT) tercihlerine saygı gösterir.
       </div>
 
       <section id="tr-1">
-        <h2>1. Toplanan Bilgiler</h2>
-        <p>Beat Block 6 kullanıcı hesabı gerektirmez; uygulama içi satın alma veya Firebase servisleri barındırmaz. Üçüncü taraf reklam altyapısı (Google AdMob); reklam sunumu, performans ölçümü ve kötüye kullanım önleme amacıyla reklam kimliği, IP adresi, cihaz türü ve reklam etkileşimi gibi sınırlı teknik verileri otomatik olarak işleyebilir.</p>
+        <h2>1. Bilgilerin Toplanması ve Kullanımı</h2>
+        <p>Bu gizlilik politikası, <strong>DevForce Games</strong> ("Hizmet Sağlayıcı") tarafından sunulan <strong>Beat Block 6 - Block Puzzle</strong> mobil uygulaması için geçerlidir.</p>
+        <p>Beat Block 6 kullanıcı hesabı gerektirmez; uygulama içi satın alma veya Firebase servisleri içermez. Uygulama kullanıldığında üçüncü taraf reklam altyapısı (Google AdMob); reklam sunumu, ölçümleme ve reklam sahtekârlığını önleme amacıyla IP adresi, reklam kimliği, cihaz modeli, işletim sistemi sürümü, kullanım/oturum verileri ve reklam etkileşimi gibi sınırlı verileri otomatik olarak işleyebilir.</p>
       </section>
 
       <section id="tr-2">
-        <h2>2. iOS Uygulama Takibi Şeffaflığı (ATT)</h2>
-        <p>Desteklenen iOS cihazlarda Beat Block 6, kişiselleştirilmiş reklamlar için diğer şirketlere ait uygulama ve web sitelerindeki etkinlikleri takip etmeden önce izninizi ister. Takip tercihinizi istediğiniz zaman iOS cihaz ayarlarından değiştirebilirsiniz.</p>
+        <h2>2. iOS Uygulama Takibi Şeffaflığı (ATT) ve Üçüncü Taraf Hizmetler</h2>
+        <p>Desteklenen iOS cihazlarda Beat Block 6, kişiselleştirilmiş reklamlar amacıyla diğer şirketlere ait uygulama ve web sitelerindeki etkinlikleri takip etmeden önce App Tracking Transparency üzerinden izninizi ister. Takip tercihinizi istediğiniz zaman iOS cihaz ayarlarından değiştirebilir ve verdiğiniz onayı önceden yapılan işlemleri etkilemeden geri çekebilirsiniz.</p>
+        <p>Reklam sunumu için kullanılan üçüncü taraf hizmet sağlayıcıların politikaları:</p>
+        <ul class="policy-list">
+          <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a></li>
+          <li><a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google'ın Sitelerden veya Uygulamalardan Bilgi Toplama Yolları</a></li>
+        </ul>
       </section>
 
       <section id="tr-3">
-        <h2>3. Üçüncü Taraf Hizmetler</h2>
-        <p>Beat Block 6 içindeki reklamlar Google AdMob tarafından sunulmaktadır. Google'ın veri işleme esasları ve reklam tercihleriniz hakkında detaylı bilgiye aşağıdaki bağlantılardan ulaşabilirsiniz:</p>
-        <p>
-          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Gizlilik Politikası</a> ·
-          <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google'ın Sitelerden veya Uygulamalardan Bilgi Toplama Yolları</a> ·
-          <a href="https://devforcegames.github.io/app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
-        </p>
+        <h2>3. Uluslararası Veri Aktarımları</h2>
+        <p>Hizmet Sağlayıcı veya üçüncü taraf reklam iş ortakları, verileri bulunduğunuz ülkenin dışına ve Avrupa Ekonomik Alanı (EEA) dışındaki ülkelere aktarabilir. İlgili mevzuatın gerektirdiği hallerde aktarımlar Standart Sözleşme Maddeleri (SCCs), yeterlilik kararları veya yasal olarak tanınan diğer aktarım mekanizmalarıyla güvence altına alınır.</p>
       </section>
 
       <section id="tr-4">
-        <h2>4. Çocukların Gizliliği</h2>
-        <p>Çocuklardan doğrudan kişisel veri toplamayı hedeflemiyoruz. Üçüncü taraf reklam ağları üzerinden bir çocuğa ait kişisel veri paylaşıldığını düşünüyorsanız bizimle iletişime geçebilirsiniz.</p>
+        <h2>4. Veri Saklama, Silme ve Vazgeçme</h2>
+        <p>Veri saklama süreleri işleme amacına ve yasal yükümlülüklere göre belirlenir:</p>
+        <ul class="policy-list">
+          <li><strong>Otomatik Toplanan / Reklam ve Tanılama Verileri:</strong> En fazla 24 aya kadar veya ilgili üçüncü taraf sağlayıcının saklama esasları ve yasal zorunluluklar doğrultusunda saklanır.</li>
+          <li><strong>Toplulaştırılmış ve Anonimleştirilmiş Veriler:</strong> Kimliğinizi doğrudan veya dolaylı olarak belirlenebilir kılmadığı sürece süresiz tutulabilir.</li>
+          <li><strong>Doğrudan İletişim Kayıtları:</strong> Bize doğrudan ilettiğiniz talepler yalnızca işlemin sonuçlandırılması veya yasal yükümlülükler için gerekli süre boyunca tutulur.</li>
+        </ul>
+        <p>Uygulamayı cihazınızdan kaldırarak ileride veri toplanmasını durdurabilirsiniz; kaldırma işlemi daha önce üçüncü taraflarca işlenmiş verileri otomatik silmez. Uygulanabilir mevzuat kapsamındaki silme talepleriniz için <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a> adresiyle iletişime geçebilirsiniz.</p>
       </section>
 
       <section id="tr-5">
-        <h2>5. Güncellemeler ve İletişim</h2>
-        <p>Bu gizlilik politikasını zaman zaman güncelleyebilir ve güncel sürümü bu sayfada yayımlayabiliriz. Destek ve gizlilik talepleri için <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a> adresiyle iletişime geçebilirsiniz.</p>
+        <h2>5. Haklarınız, CCPA/CPRA ve Çocukların Gizliliği</h2>
+        <p>İlgili yasal düzenlemelere bağlı olarak kişisel verilerinize erişim, düzeltme veya silme talebinde bulunabilir ya da onayınızı geri çekebilirsiniz. Kaliforniya sakiniyseniz CCPA/CPRA kapsamında toplanan kişisel verileri öğrenme, silme talep etme, çapraz bağlamsal davranışsal reklam/paylaşım veya satış varsa bunu reddetme ve haklarınızı kullandığınız için ayrımcılığa uğramama haklarına sahipsiniz.</p>
+        <p>13 yaşın altındaki (veya bulunduğunuz bölgedeki dijital rıza yaşının altındaki) çocuklardan doğrudan kişisel veri toplamayı hedeflemiyoruz. Bir çocuğun kişisel verilerinin paylaşıldığını düşünüyorsanız bizimle iletişime geçebilirsiniz.</p>
+      </section>
+
+      <section id="tr-6">
+        <h2>6. Güvenlik, İhlal Bildirimi, Değişiklikler ve İletişim</h2>
+        <p>Bilgileri korumak için makul idari, teknik ve fiziksel önlemler uygulanır. Kişisel verileri etkileyen bir veri ihlali yaşanması halinde ilgili mevzuatın gerektirdiği bildirimler yapılır. Bu politika zaman zaman güncellenerek yeni yürürlük tarihiyle bu sayfada yayımlanır.</p>
+        <p>Sorularınız ve talepleriniz için <a href="mailto:devforcegames@gmail.com">devforcegames@gmail.com</a> adresiyle iletişime geçebilirsiniz.</p>
         <div class="action-row">
           <button type="button" class="btn-ghost" onclick="copyEmail(this, 'E-postayı Kopyala', 'Kopyalandı!')">E-postayı Kopyala</button>
           <a class="btn-ghost" href="mailto:devforcegames@gmail.com">E-posta Gönder</a>
@@ -327,7 +331,10 @@
 
     <footer>
       <span>© 2026 DevForce Games. All rights reserved.</span>
-      <a class="top-link" href="#top">↑ Top / Yukarı</a>
+      <div class="footer-links">
+        <a href="./index.html">All Games</a>
+        <a href="#top">↑ Top / Yukarı</a>
+      </div>
     </footer>
   </main>
 
