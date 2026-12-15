@@ -13,7 +13,6 @@
         radial-gradient(ellipse 65% 42% at 88% 4%, rgba(255, 89, 0, 0.16), transparent 58%);
       --surface: rgba(13, 18, 29, 0.88);
       --surface-2: rgba(20, 27, 42, 0.86);
-      --surface-3: rgba(28, 37, 56, 0.9);
       --text: #f6f8fc;
       --muted: #9aa7bc;
       --dim: #6f7c91;
@@ -22,7 +21,6 @@
       --accent-soft: rgba(255, 122, 26, 0.14);
       --accent-border: rgba(255, 122, 26, 0.42);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,7 +37,9 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Particle Canvas & Grid Overlay */
+    .lang-block { display: block; }
+    .lang-block.is-hidden { display: none; }
+
     #particle-canvas {
       position: fixed;
       inset: 0;
@@ -83,7 +83,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Sticky Navbar */
     .navbar {
       position: sticky;
       top: 12px;
@@ -105,7 +104,6 @@
     .brand-group { display: flex; align-items: center; gap: 10px; }
 
     .logo-mark {
-      position: relative;
       width: 34px;
       height: 34px;
       border-radius: 10px;
@@ -160,14 +158,17 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .lang-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 10px rgba(255, 122, 26, 0.35); }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(255, 122, 26, 0.35);
+    }
 
-    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.45fr 0.95fr;
@@ -241,7 +242,6 @@
     }
 
     .hero-desc { color: var(--muted); font-size: 15px; }
-
     .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .hero-side {
@@ -295,7 +295,6 @@
       white-space: nowrap;
     }
 
-    /* Sections */
     .section { margin-bottom: 36px; scroll-margin-top: 88px; }
 
     .section-head {
@@ -310,7 +309,6 @@
     .section-head h2 { font-size: 21px; letter-spacing: -0.015em; color: #fff; }
     .section-head p { font-size: 13.5px; color: var(--muted); }
 
-    /* Game Cards with Visual Banner & Spotlight */
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -361,15 +359,9 @@
       background: #0b101b;
     }
 
-    .card-visual svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .card-visual svg { width: 100%; height: 100%; display: block; }
 
-    .float-slow {
-      animation: floatY 4.5s ease-in-out infinite;
-    }
+    .float-slow { animation: floatY 4.5s ease-in-out infinite; }
 
     @keyframes floatY {
       0%, 100% { transform: translateY(0px); }
@@ -420,7 +412,6 @@
 
     .card-footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Pillars */
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -444,7 +435,6 @@
     .pillar h3 { font-size: 15.5px; color: #fff; margin-bottom: 6px; }
     .pillar p { font-size: 13.5px; color: var(--muted); }
 
-    /* Buttons */
     .btn-primary {
       position: relative;
       overflow: hidden;
@@ -464,19 +454,6 @@
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .btn-primary::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      transform: skewX(-20deg);
-      transition: left 0.55s ease;
-    }
-
-    .btn-primary:hover::after { left: 150%; }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(255, 102, 0, 0.38); }
 
     .btn-ghost {
@@ -501,7 +478,6 @@
       transform: translateY(-1px);
     }
 
-    /* Contact Box */
     .contact-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -519,7 +495,6 @@
     .contact-card p { font-size: 14px; color: var(--muted); }
     .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Footer */
     footer {
       margin-top: 28px;
       padding-top: 18px;
@@ -571,14 +546,14 @@
           <a href="#contact" id="nav-contact">Contact</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
-          <button type="button" class="lang-btn" id="btn-tr" onclick="setLang('tr')">TR</button>
+          <button type="button" class="lang-btn active" id="btn-en" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="btn-tr" data-lang="tr">TR</button>
         </div>
       </div>
     </header>
 
     <!-- ENGLISH -->
-    <div id="content-en">
+    <div id="content-en" class="lang-block">
       <section class="hero">
         <div class="hero-main">
           <div>
@@ -627,7 +602,7 @@
           <p>Dedicated privacy disclosures and support links per title</p>
         </div>
         <div class="games-grid">
-          <article class="game-card" onmousemove="trackGlow(event, this)">
+          <article class="game-card" data-glow>
             <div>
               <div class="card-visual" aria-hidden="true">
                 <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -683,7 +658,7 @@
             </div>
           </article>
 
-          <article class="game-card" onmousemove="trackGlow(event, this)">
+          <article class="game-card" data-glow>
             <div>
               <div class="card-visual" aria-hidden="true">
                 <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -760,7 +735,7 @@
             <p>Questions, support requests, or data inquiries: <strong>devforcegames@gmail.com</strong></p>
           </div>
           <div class="contact-actions">
-            <button type="button" class="btn-ghost" onclick="copyEmail(this, 'Copy Email', 'Copied!')">Copy Email</button>
+            <button type="button" class="btn-ghost" data-copy-default="Copy Email" data-copy-done="Copied!">Copy Email</button>
             <a class="btn-primary" href="mailto:devforcegames@gmail.com">Send Email</a>
           </div>
         </div>
@@ -768,7 +743,7 @@
     </div>
 
     <!-- TURKISH -->
-    <div id="content-tr" style="display: none;">
+    <div id="content-tr" class="lang-block is-hidden">
       <section class="hero">
         <div class="hero-main">
           <div>
@@ -817,7 +792,7 @@
           <p>Her oyun için özel gizlilik beyanı ve destek bağlantısı</p>
         </div>
         <div class="games-grid">
-          <article class="game-card" onmousemove="trackGlow(event, this)">
+          <article class="game-card" data-glow>
             <div>
               <div class="card-visual" aria-hidden="true">
                 <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -873,7 +848,7 @@
             </div>
           </article>
 
-          <article class="game-card" onmousemove="trackGlow(event, this)">
+          <article class="game-card" data-glow>
             <div>
               <div class="card-visual" aria-hidden="true">
                 <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -892,4 +867,197 @@
                   <g class="float-slow" stroke="#ff7a1a" stroke-width="2">
                     <circle cx="305" cy="65" r="42" stroke-opacity="0.35" stroke-dasharray="6 4"/>
                     <circle cx="305" cy="65" r="27" stroke-opacity="0.65"/>
-                    <path d="M305 33L331 45V67C331 84 319 96 305 101C291 96 279 84 279 67V45L3
+                    <path d="M305 33L331 45V67C331 84 319 96 305 101C291 96 279 84 279 67V45L305 33Z" fill="rgba(255,122,26,0.18)"/>
+                    <path d="M296 66L303 73L316 58" stroke="#ffb347" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <text x="24" y="58" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">PROTECTION DEFENSE</text>
+                  <text x="24" y="80" fill="#ff8f47" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">ZOMBIE WAR · SIĞINAK SAVUNMASI</text>
+                </svg>
+              </div>
+              <div class="card-top">
+                <span class="tag-accent">Savunma Aksiyon</span>
+                <span class="tag-neutral">Android · iOS</span>
+              </div>
+              <h3>Protection Defense: Zombie War</h3>
+              <p>Dalga dalga gelen tehditlere karşı aksiyon ve savunma sunan mobil oyun; reklam, tanılama ve veri silme/saklama esasları ayrı sayfada yer alır.</p>
+              <div class="spec-chips">
+                <span class="chip">Dalga Savunması</span>
+                <span class="chip">Reklam ve Tanılama</span>
+                <span class="chip">Veri Hakları</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a class="btn-primary" href="./protection-defense.html">Gizlilik Politikası</a>
+              <a class="btn-ghost" href="mailto:devforcegames@gmail.com?subject=Protection%20Defense%20Destek">Destek</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="studio-tr">
+        <div class="section-head">
+          <h2>Geliştirme Yaklaşımı</h2>
+          <p>Net deneyim, kararlı performans ve açık bilgilendirme</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar">
+            <div class="pillar-num">01</div>
+            <h3>Mobil Odaklı Tempo</h3>
+            <p>Dikey mobil ekranlara, hızlı yeniden başlangıca ve net görsel geri bildirime uygun akıcı döngüler.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02</div>
+            <h3>Performans Disiplini</h3>
+            <p>Akıcı kare hızı, dengeli bellek kullanımı ve kararlı çalışma hedefiyle kurgulanan oyun yapısı.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03</div>
+            <h3>Şeffaf Politikalar</h3>
+            <p>Her oyun için mağaza beyanları ve kullanılan SDK'larla uyumlu, anlaşılır gizlilik sayfaları.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact-tr">
+        <div class="contact-card">
+          <div>
+            <h3>İletişim ve Gizlilik Talepleri</h3>
+            <p>Destek, soru ve veri talepleriniz için: <strong>devforcegames@gmail.com</strong></p>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="btn-ghost" data-copy-default="E-postayı Kopyala" data-copy-done="Kopyalandı!">E-postayı Kopyala</button>
+            <a class="btn-primary" href="mailto:devforcegames@gmail.com">E-posta Gönder</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span id="footer-copy">© 2026 DevForce Games. All rights reserved.</span>
+      <div class="footer-links">
+        <a href="./beat-block-6.html" id="footer-bb">Beat Block 6 Privacy</a>
+        <a href="./protection-defense.html" id="footer-pd">Protection Defense Privacy</a>
+        <a href="./app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const enBlock = document.getElementById('content-en');
+      const trBlock = document.getElementById('content-tr');
+      const btnEn = document.getElementById('btn-en');
+      const btnTr = document.getElementById('btn-tr');
+
+      function applyLanguage(lang) {
+        const isTr = lang === 'tr';
+        if (enBlock) enBlock.classList.toggle('is-hidden', isTr);
+        if (trBlock) trBlock.classList.toggle('is-hidden', !isTr);
+        if (btnEn) btnEn.classList.toggle('active', !isTr);
+        if (btnTr) btnTr.classList.toggle('active', isTr);
+        document.documentElement.lang = isTr ? 'tr' : 'en';
+
+        const badge = document.getElementById('nav-badge');
+        const navGames = document.getElementById('nav-games');
+        const navStudio = document.getElementById('nav-studio');
+        const navContact = document.getElementById('nav-contact');
+        const footerCopy = document.getElementById('footer-copy');
+        const footerBb = document.getElementById('footer-bb');
+        const footerPd = document.getElementById('footer-pd');
+
+        if (badge) badge.textContent = isTr ? 'Mobil Stüdyo' : 'Mobile Studio';
+        if (navGames) {
+          navGames.textContent = isTr ? 'Oyunlar' : 'Games';
+          navGames.href = isTr ? '#games-tr' : '#games';
+        }
+        if (navStudio) {
+          navStudio.textContent = isTr ? 'Stüdyo' : 'Studio';
+          navStudio.href = isTr ? '#studio-tr' : '#studio';
+        }
+        if (navContact) {
+          navContact.textContent = isTr ? 'İletişim' : 'Contact';
+          navContact.href = isTr ? '#contact-tr' : '#contact';
+        }
+        if (footerCopy) {
+          footerCopy.textContent = isTr
+            ? '© 2026 DevForce Games. Tüm hakları saklıdır.'
+            : '© 2026 DevForce Games. All rights reserved.';
+        }
+        if (footerBb) footerBb.textContent = isTr ? 'Beat Block 6 Gizlilik' : 'Beat Block 6 Privacy';
+        if (footerPd) footerPd.textContent = isTr ? 'Protection Defense Gizlilik' : 'Protection Defense Privacy';
+      }
+
+      if (btnEn) btnEn.addEventListener('click', () => applyLanguage('en'));
+      if (btnTr) btnTr.addEventListener('click', () => applyLanguage('tr'));
+
+      document.querySelectorAll('[data-copy-default]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const defText = btn.getAttribute('data-copy-default') || 'Copy';
+          const doneText = btn.getAttribute('data-copy-done') || 'Copied!';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('devforcegames@gmail.com').catch(() => {});
+          }
+          btn.textContent = doneText;
+          setTimeout(() => { btn.textContent = defText; }, 1600);
+        });
+      });
+
+      document.querySelectorAll('[data-glow]').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(48, Math.max(22, Math.floor(w / 32)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.7,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.38 + 0.14),
+          alpha: Math.random() * 0.55 + 0.18
+        }));
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 122, 26, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(step);
+      }
+
+      resize();
+      createParticles();
+      step();
+      window.addEventListener('resize', () => { resize(); createParticles(); });
+    })();
+  </script>
+</body>
+</html>
