@@ -7,45 +7,80 @@
   <meta name="description" content="DevForce Games — Independent mobile game studio developing puzzle and tactical action games for iOS and Android." />
   <style>
     :root {
-      --bg: #070a10;
+      --bg: #06090f;
       --bg-glow:
-        radial-gradient(ellipse 70% 45% at 15% -10%, rgba(255, 122, 26, 0.24), transparent 60%),
-        radial-gradient(ellipse 65% 40% at 88% 0%, rgba(255, 92, 0, 0.14), transparent 58%);
-      --surface: rgba(14, 19, 30, 0.94);
-      --surface-2: rgba(22, 29, 44, 0.92);
-      --surface-3: rgba(30, 39, 58, 0.88);
+        radial-gradient(ellipse 75% 48% at 15% -10%, rgba(255, 122, 26, 0.25), transparent 60%),
+        radial-gradient(ellipse 65% 42% at 88% 4%, rgba(255, 89, 0, 0.16), transparent 58%);
+      --surface: rgba(13, 18, 29, 0.88);
+      --surface-2: rgba(20, 27, 42, 0.86);
+      --surface-3: rgba(28, 37, 56, 0.9);
       --text: #f6f8fc;
       --muted: #9aa7bc;
       --dim: #6f7c91;
       --accent: #ff7a1a;
       --accent-2: #ff5900;
       --accent-soft: rgba(255, 122, 26, 0.14);
-      --accent-border: rgba(255, 122, 26, 0.38);
+      --accent-border: rgba(255, 122, 26, 0.42);
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.16);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
+      position: relative;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background: var(--bg-glow), var(--bg);
       color: var(--text);
       line-height: 1.65;
       padding: 24px 16px 64px;
       min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Particle Canvas & Grid Overlay */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 35%, transparent 100%);
     }
 
     .container {
-      max-width: 980px;
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px 32px 34px;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 26px 32px 34px;
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      animation: containerFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes containerFade {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Sticky Navbar */
@@ -58,19 +93,21 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 14px;
-      margin-bottom: 30px;
-      background: rgba(11, 16, 25, 0.9);
+      padding: 10px 16px;
+      margin-bottom: 28px;
+      background: rgba(10, 15, 24, 0.88);
       border: 1px solid var(--border);
       border-radius: 16px;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand-group { display: flex; align-items: center; gap: 10px; }
 
     .logo-mark {
-      width: 32px;
-      height: 32px;
+      position: relative;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
@@ -78,10 +115,16 @@
       font-weight: 800;
       font-size: 13px;
       color: #fff;
-      box-shadow: 0 6px 18px rgba(255, 102, 0, 0.35);
+      box-shadow: 0 0 20px rgba(255, 102, 0, 0.42);
+      animation: logoPulse 3.6s ease-in-out infinite;
     }
 
-    .brand-name { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(255, 102, 0, 0.36); }
+      50% { box-shadow: 0 0 26px rgba(255, 122, 26, 0.65); }
+    }
+
+    .brand-name { font-weight: 700; font-size: 15.5px; letter-spacing: -0.01em; }
     .brand-sub {
       font-size: 11.5px;
       color: var(--muted);
@@ -91,17 +134,17 @@
       border-radius: 999px;
     }
 
-    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 
-    .nav-links { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; }
     .nav-links a {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 500;
       text-decoration: none;
       transition: color 0.15s ease;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--accent); }
 
     .lang-switch {
       display: inline-flex;
@@ -122,7 +165,7 @@
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .lang-btn.active { background: var(--accent); color: #fff; }
+    .lang-btn.active { background: var(--accent); color: #fff; box-shadow: 0 2px 10px rgba(255, 122, 26, 0.35); }
 
     /* Hero */
     .hero {
@@ -130,33 +173,47 @@
       grid-template-columns: 1.45fr 0.95fr;
       gap: 20px;
       align-items: stretch;
-      margin-bottom: 34px;
+      margin-bottom: 36px;
     }
 
     .hero-main {
-      background: linear-gradient(165deg, rgba(25, 34, 52, 0.72), rgba(16, 22, 34, 0.6));
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(25, 34, 52, 0.78), rgba(14, 20, 32, 0.68));
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
+      border-radius: 22px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 22px;
+    }
+
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -70px;
+      top: -70px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 122, 26, 0.18), transparent 70%);
+      pointer-events: none;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       width: fit-content;
       font-size: 12px;
       font-weight: 600;
       color: var(--accent);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .dot {
@@ -165,6 +222,12 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 10px var(--accent);
+      animation: pingDot 2.2s infinite;
+    }
+
+    @keyframes pingDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
     }
 
     h1 {
@@ -172,7 +235,7 @@
       line-height: 1.14;
       letter-spacing: -0.03em;
       margin-bottom: 12px;
-      background: linear-gradient(95deg, #ffffff 15%, #ffd5b5 65%, var(--accent) 100%);
+      background: linear-gradient(95deg, #ffffff 15%, #ffd8ba 65%, var(--accent) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -184,33 +247,39 @@
     .hero-side {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 22px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 14px;
     }
 
     .side-label {
       font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--dim);
       font-weight: 700;
     }
 
-    .metric-list { display: flex; flex-direction: column; gap: 10px; }
+    .metric-list { display: flex; flex-direction: column; gap: 11px; }
 
     .metric-row {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .metric-row:hover {
+      border-color: var(--accent-border);
+      transform: translateX(2px);
     }
 
     .metric-row strong { font-size: 14px; color: #fff; display: block; }
@@ -227,7 +296,7 @@
     }
 
     /* Sections */
-    .section { margin-bottom: 34px; scroll-margin-top: 84px; }
+    .section { margin-bottom: 36px; scroll-margin-top: 88px; }
 
     .section-head {
       display: flex;
@@ -241,43 +310,70 @@
     .section-head h2 { font-size: 21px; letter-spacing: -0.015em; color: #fff; }
     .section-head p { font-size: 13.5px; color: var(--muted); }
 
-    /* Game Cards */
+    /* Game Cards with Visual Banner & Spotlight */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
     }
 
     .game-card {
+      --mx: 50%;
+      --my: 50%;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(26, 35, 53, 0.94), rgba(16, 22, 34, 0.96));
+      background: linear-gradient(180deg, rgba(24, 33, 51, 0.94), rgba(14, 20, 31, 0.97));
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
+      border-radius: 22px;
+      padding: 20px 22px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 18px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
     .game-card::before {
       content: "";
       position: absolute;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), #ffab66, transparent);
+      inset: 0;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(255, 122, 26, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }
 
-    .game-card.war::before {
-      background: linear-gradient(90deg, var(--accent-2), #ff8a3d, transparent);
-    }
+    .game-card:hover::before { opacity: 1; }
 
     .game-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--accent-border);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+    }
+
+    .card-visual {
+      position: relative;
+      height: 126px;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 14px;
+      background: #0b101b;
+    }
+
+    .card-visual svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .float-slow {
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
     }
 
     .card-top {
@@ -286,7 +382,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .tag-accent {
@@ -309,7 +405,7 @@
       border-radius: 999px;
     }
 
-    .game-card h3 { font-size: 21px; color: #fff; margin-bottom: 8px; }
+    .game-card h3 { font-size: 20.5px; color: #fff; margin-bottom: 8px; }
     .game-card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
 
     .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -322,7 +418,7 @@
       border-radius: 7px;
     }
 
-    .card-footer { display: flex; flex-wrap: wrap; gap: 10px; }
+    .card-footer { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; }
 
     /* Pillars */
     .pillars-grid {
@@ -336,16 +432,22 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 18px;
-      transition: border-color 0.18s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .pillar:hover { border-color: var(--border-strong); }
+    .pillar:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
     .pillar-num { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
     .pillar h3 { font-size: 15.5px; color: #fff; margin-bottom: 6px; }
     .pillar p { font-size: 13.5px; color: var(--muted); }
 
     /* Buttons */
     .btn-primary {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -353,15 +455,29 @@
       color: #fff;
       font-weight: 600;
       font-size: 13.5px;
-      padding: 9px 15px;
+      padding: 9px 16px;
       border-radius: 11px;
       text-decoration: none;
       border: 0;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.25);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 8px 20px rgba(255, 102, 0, 0.28);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .btn-primary:hover { opacity: 0.95; transform: translateY(-1px); text-decoration: none; }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+    }
+
+    .btn-primary:hover::after { left: 150%; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(255, 102, 0, 0.38); }
 
     .btn-ghost {
       display: inline-flex;
@@ -376,12 +492,13 @@
       border-radius: 11px;
       text-decoration: none;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
+
     .btn-ghost:hover {
       border-color: var(--accent-border);
       background: var(--accent-soft);
-      text-decoration: none;
+      transform: translateY(-1px);
     }
 
     /* Contact Box */
@@ -429,21 +546,29 @@
       .container { padding: 20px 16px 26px; border-radius: 18px; }
       h1 { font-size: 28px; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      #particle-canvas { display: none; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <main class="container" id="top">
     <header class="navbar">
       <div class="brand-group">
         <div class="logo-mark">DF</div>
         <span class="brand-name">DevForce Games</span>
-        <span class="brand-sub">Mobile Studio</span>
+        <span class="brand-sub" id="nav-badge">Mobile Studio</span>
       </div>
       <div class="nav-right">
         <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#games">Games</a>
-          <a href="#studio">Studio</a>
-          <a href="#contact">Contact</a>
+          <a href="#games" id="nav-games">Games</a>
+          <a href="#studio" id="nav-studio">Studio</a>
+          <a href="#contact" id="nav-contact">Contact</a>
         </nav>
         <div class="lang-switch" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
@@ -502,8 +627,44 @@
           <p>Dedicated privacy disclosures and support links per title</p>
         </div>
         <div class="games-grid">
-          <article class="game-card">
+          <article class="game-card" onmousemove="trackGlow(event, this)">
             <div>
+              <div class="card-visual" aria-hidden="true">
+                <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="bbBg1" x1="0" y1="0" x2="400" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#172038"/>
+                      <stop offset="100%" stop-color="#0b101d"/>
+                    </linearGradient>
+                    <radialGradient id="bbGlow1" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="130" fill="url(#bbBg1)"/>
+                  <circle cx="290" cy="65" r="95" fill="url(#bbGlow1)"/>
+                  <g opacity="0.22" stroke="#9aa7bc" stroke-width="1">
+                    <line x1="0" y1="32" x2="400" y2="32"/>
+                    <line x1="0" y1="65" x2="400" y2="65"/>
+                    <line x1="0" y1="98" x2="400" y2="98"/>
+                    <line x1="80" y1="0" x2="80" y2="130"/>
+                    <line x1="160" y1="0" x2="160" y2="130"/>
+                    <line x1="240" y1="0" x2="240" y2="130"/>
+                    <line x1="320" y1="0" x2="320" y2="130"/>
+                  </g>
+                  <g class="float-slow">
+                    <rect x="242" y="24" width="28" height="28" rx="7" fill="#ff7a1a"/>
+                    <rect x="275" y="24" width="28" height="28" rx="7" fill="#ffb347"/>
+                    <rect x="308" y="24" width="28" height="28" rx="7" fill="#ff5900"/>
+                    <rect x="242" y="57" width="28" height="28" rx="7" fill="#38bdf8"/>
+                    <rect x="275" y="57" width="28" height="28" rx="7" fill="#ff7a1a"/>
+                    <rect x="275" y="90" width="28" height="28" rx="7" fill="#a855f7"/>
+                    <rect x="308" y="90" width="28" height="28" rx="7" fill="#22c55e"/>
+                  </g>
+                  <text x="24" y="58" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">BEAT BLOCK 6</text>
+                  <text x="24" y="80" fill="#ff9f5a" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">COMBO PUZZLE ARCADE</text>
+                </svg>
+              </div>
               <div class="card-top">
                 <span class="tag-accent">Block Puzzle</span>
                 <span class="tag-neutral">iOS · Android</span>
@@ -522,8 +683,32 @@
             </div>
           </article>
 
-          <article class="game-card war">
+          <article class="game-card" onmousemove="trackGlow(event, this)">
             <div>
+              <div class="card-visual" aria-hidden="true">
+                <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="pdBg1" x1="0" y1="0" x2="400" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1c1816"/>
+                      <stop offset="100%" stop-color="#0b0f19"/>
+                    </linearGradient>
+                    <radialGradient id="pdGlow1" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ff5900" stop-opacity="0.48"/>
+                      <stop offset="100%" stop-color="#ff5900" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="130" fill="url(#pdBg1)"/>
+                  <circle cx="305" cy="65" r="95" fill="url(#pdGlow1)"/>
+                  <g class="float-slow" stroke="#ff7a1a" stroke-width="2">
+                    <circle cx="305" cy="65" r="42" stroke-opacity="0.35" stroke-dasharray="6 4"/>
+                    <circle cx="305" cy="65" r="27" stroke-opacity="0.65"/>
+                    <path d="M305 33L331 45V67C331 84 319 96 305 101C291 96 279 84 279 67V45L305 33Z" fill="rgba(255,122,26,0.18)"/>
+                    <path d="M296 66L303 73L316 58" stroke="#ffb347" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <text x="24" y="58" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">PROTECTION DEFENSE</text>
+                  <text x="24" y="80" fill="#ff8f47" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">ZOMBIE WAR · BUNKER SURVIVAL</text>
+                </svg>
+              </div>
               <div class="card-top">
                 <span class="tag-accent">Defense Action</span>
                 <span class="tag-neutral">Android · iOS</span>
@@ -632,8 +817,44 @@
           <p>Her oyun için özel gizlilik beyanı ve destek bağlantısı</p>
         </div>
         <div class="games-grid">
-          <article class="game-card">
+          <article class="game-card" onmousemove="trackGlow(event, this)">
             <div>
+              <div class="card-visual" aria-hidden="true">
+                <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="bbBg2" x1="0" y1="0" x2="400" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#172038"/>
+                      <stop offset="100%" stop-color="#0b101d"/>
+                    </linearGradient>
+                    <radialGradient id="bbGlow2" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="130" fill="url(#bbBg2)"/>
+                  <circle cx="290" cy="65" r="95" fill="url(#bbGlow2)"/>
+                  <g opacity="0.22" stroke="#9aa7bc" stroke-width="1">
+                    <line x1="0" y1="32" x2="400" y2="32"/>
+                    <line x1="0" y1="65" x2="400" y2="65"/>
+                    <line x1="0" y1="98" x2="400" y2="98"/>
+                    <line x1="80" y1="0" x2="80" y2="130"/>
+                    <line x1="160" y1="0" x2="160" y2="130"/>
+                    <line x1="240" y1="0" x2="240" y2="130"/>
+                    <line x1="320" y1="0" x2="320" y2="130"/>
+                  </g>
+                  <g class="float-slow">
+                    <rect x="242" y="24" width="28" height="28" rx="7" fill="#ff7a1a"/>
+                    <rect x="275" y="24" width="28" height="28" rx="7" fill="#ffb347"/>
+                    <rect x="308" y="24" width="28" height="28" rx="7" fill="#ff5900"/>
+                    <rect x="242" y="57" width="28" height="28" rx="7" fill="#38bdf8"/>
+                    <rect x="275" y="57" width="28" height="28" rx="7" fill="#ff7a1a"/>
+                    <rect x="275" y="90" width="28" height="28" rx="7" fill="#a855f7"/>
+                    <rect x="308" y="90" width="28" height="28" rx="7" fill="#22c55e"/>
+                  </g>
+                  <text x="24" y="58" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">BEAT BLOCK 6</text>
+                  <text x="24" y="80" fill="#ff9f5a" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.4">KOMBO BLOK BULMACA</text>
+                </svg>
+              </div>
               <div class="card-top">
                 <span class="tag-accent">Blok Bulmaca</span>
                 <span class="tag-neutral">iOS · Android</span>
@@ -652,92 +873,23 @@
             </div>
           </article>
 
-          <article class="game-card war">
+          <article class="game-card" onmousemove="trackGlow(event, this)">
             <div>
-              <div class="card-top">
-                <span class="tag-accent">Savunma Aksiyon</span>
-                <span class="tag-neutral">Android · iOS</span>
-              </div>
-              <h3>Protection Defense: Zombie War</h3>
-              <p>Dalga dalga gelen tehditlere karşı aksiyon ve savunma sunan mobil oyun; reklam, tanılama ve veri silme/saklama esasları ayrı sayfada yer alır.</p>
-              <div class="spec-chips">
-                <span class="chip">Dalga Savunması</span>
-                <span class="chip">Reklam ve Tanılama</span>
-                <span class="chip">Veri Hakları</span>
-              </div>
-            </div>
-            <div class="card-footer">
-              <a class="btn-primary" href="./protection-defense.html">Gizlilik Politikası</a>
-              <a class="btn-ghost" href="mailto:devforcegames@gmail.com?subject=Protection%20Defense%20Destek">Destek</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <h2>Geliştirme Yaklaşımı</h2>
-          <p>Net deneyim, kararlı performans ve açık bilgilendirme</p>
-        </div>
-        <div class="pillars-grid">
-          <div class="pillar">
-            <div class="pillar-num">01</div>
-            <h3>Mobil Odaklı Tempo</h3>
-            <p>Dikey mobil ekranlara, hızlı yeniden başlangıca ve net görsel geri bildirime uygun akıcı döngüler.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-num">02</div>
-            <h3>Performans Disiplini</h3>
-            <p>Akıcı kare hızı, dengeli bellek kullanımı ve kararlı çalışma hedefiyle kurgulanan oyun yapısı.</p>
-          </div>
-          <div class="pillar">
-            <div class="pillar-num">03</div>
-            <h3>Şeffaf Politikalar</h3>
-            <p>Her oyun için mağaza beyanları ve kullanılan SDK'larla uyumlu, anlaşılır gizlilik sayfaları.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="contact-card">
-          <div>
-            <h3>İletişim ve Gizlilik Talepleri</h3>
-            <p>Destek, soru ve veri talepleriniz için: <strong>devforcegames@gmail.com</strong></p>
-          </div>
-          <div class="contact-actions">
-            <button type="button" class="btn-ghost" onclick="copyEmail(this, 'E-postayı Kopyala', 'Kopyalandı!')">E-postayı Kopyala</button>
-            <a class="btn-primary" href="mailto:devforcegames@gmail.com">E-posta Gönder</a>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <footer>
-      <span>© 2026 DevForce Games. All rights reserved.</span>
-      <div class="footer-links">
-        <a href="./beat-block-6.html">Beat Block 6 Privacy</a>
-        <a href="./protection-defense.html">Protection Defense Privacy</a>
-        <a href="./app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a>
-      </div>
-    </footer>
-  </main>
-
-  <script>
-    function setLang(lang) {
-      const isTr = lang === 'tr';
-      document.getElementById('content-en').style.display = isTr ? 'none' : 'block';
-      document.getElementById('content-tr').style.display = isTr ? 'block' : 'none';
-      document.getElementById('btn-en').classList.toggle('active', !isTr);
-      document.getElementById('btn-tr').classList.toggle('active', isTr);
-      document.documentElement.lang = isTr ? 'tr' : 'en';
-    }
-
-    function copyEmail(btn, defaultLabel, copiedLabel) {
-      navigator.clipboard.writeText('devforcegames@gmail.com').then(() => {
-        btn.textContent = copiedLabel;
-        setTimeout(() => { btn.textContent = defaultLabel; }, 1600);
-      });
-    }
-  </script>
-</body>
-</html>
+              <div class="card-visual" aria-hidden="true">
+                <svg viewBox="0 0 400 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="pdBg2" x1="0" y1="0" x2="400" y2="130" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#1c1816"/>
+                      <stop offset="100%" stop-color="#0b0f19"/>
+                    </linearGradient>
+                    <radialGradient id="pdGlow2" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ff5900" stop-opacity="0.48"/>
+                      <stop offset="100%" stop-color="#ff5900" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="400" height="130" fill="url(#pdBg2)"/>
+                  <circle cx="305" cy="65" r="95" fill="url(#pdGlow2)"/>
+                  <g class="float-slow" stroke="#ff7a1a" stroke-width="2">
+                    <circle cx="305" cy="65" r="42" stroke-opacity="0.35" stroke-dasharray="6 4"/>
+                    <circle cx="305" cy="65" r="27" stroke-opacity="0.65"/>
+                    <path d="M305 33L331 45V67C331 84 319 96 305 101C291 96 279 84 279 67V45L3
